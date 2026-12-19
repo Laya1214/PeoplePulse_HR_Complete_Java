@@ -1,0 +1,7 @@
+target/
+reports/
+*.log
+.idea/
+.vscode/
+.github/modernize/
+src/test/resources/config.properties

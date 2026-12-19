@@ -1,0 +1,7 @@
+ui.baseUrl=https://opensource-demo.orangehrmlive.com/
+ui.username=Admin
+ui.password=
+api.baseUrl=https://dummyjson.com
+browser=chrome
+headless=false
+timeout.seconds=15

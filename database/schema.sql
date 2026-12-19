@@ -1,0 +1,2 @@
+CREATE TABLE dim_employee(employee_key INTEGER PRIMARY KEY,emp_code VARCHAR(30) NOT NULL,employee_name VARCHAR(120),department_id INTEGER,effective_from DATE,effective_to DATE,is_current INTEGER DEFAULT 1);
+CREATE TABLE fact_payroll(payroll_id INTEGER PRIMARY KEY,emp_code VARCHAR(30) NOT NULL,base_salary DECIMAL(12,2),bonus DECIMAL(12,2),tax DECIMAL(12,2),net_pay DECIMAL(12,2),pct_change_mom DECIMAL(8,4));

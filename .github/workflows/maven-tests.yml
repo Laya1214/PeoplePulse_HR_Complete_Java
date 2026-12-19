@@ -1,0 +1,25 @@
+name: PeoplePulse Tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    env:
+      UI_PASSWORD: ${{ secrets.ORANGEHRM_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -Papi clean test
+      - name: Run UI tests
+        if: env.UI_PASSWORD != ''
+        run: mvn -B -Pui -Dheadless=true "-Dui.password=$UI_PASSWORD" clean test
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: peoplepulse-reports
+          path: |
+            reports/
+            target/surefire-reports/

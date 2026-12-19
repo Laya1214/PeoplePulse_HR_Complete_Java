@@ -1,0 +1,4 @@
+employee_name,department,expected_status
+John,Engineering,Active
+Emily,Finance,Active
+Alex,Operations,Active
